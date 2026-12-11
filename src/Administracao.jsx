@@ -4,10 +4,11 @@ function Administracao() {
   var border =
     "border border-solid border-2 rounded-full p-5 border-slate-600 ";
   var button =
-    "w-xs self-center bg-sky-200 hover:bg-sky-300 transition-colors duration-300 rounded-full p-5 text-lg font-semibold text-slate-700`;";
+    "w-xs self-center bg-sky-200 hover:bg-sky-300 transition-colors duration-300 rounded-full p-5 text-lg font-semibold text-slate-700";
 
   const chamarProximaSenha = (tipo = "C") => {
 let listaSenhas = localStorage.getItem("listaSenhas")?.split(",") || []; //pega a lista de senha
+    let senhaAtual;
 
     if (tipo == "C") {
       let senhasCom = localStorage.getItem("listaCom")?.split(",") || "";
@@ -15,7 +16,7 @@ let listaSenhas = localStorage.getItem("listaSenhas")?.split(",") || []; //pega 
         console.log("NÃO TEM PROXIMA");
         return;
       }
-      var senhaAtual = senhasCom[0];
+      senhaAtual = senhasCom[0];
       senhasCom.shift();
       localStorage.setItem("listaCom", senhasCom);
       setSenhasCom([...senhasCom]);
@@ -25,7 +26,7 @@ let listaSenhas = localStorage.getItem("listaSenhas")?.split(",") || []; //pega 
         console.log("NÃO TEM PROXIMA");
         return;
       }
-      var senhaAtual = senhasPref[0];
+      senhaAtual = senhasPref[0];
       senhasPref.shift();
       localStorage.setItem("listaPref", senhasPref);
       setSenhasPref([...senhasPref]);
@@ -42,7 +43,6 @@ let listaSenhas = localStorage.getItem("listaSenhas")?.split(",") || []; //pega 
     }
 
     localStorage.setItem("listaSenhas", listaSenhas.toString());
-    senha = senhaAtual;
   };
 
   const [senhasPref, setSenhasPref] = useState(

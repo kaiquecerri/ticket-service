@@ -31,8 +31,6 @@ function Chamadas() {
 
   const { diaSemana, diaNumero, mes, horaMinuto } = atualizarDataHora();
 
-  setInterval(atualizarDataHora, 1000);
-  
   const [listaSenhas, setListaSenhas] = useState(
     localStorage.getItem("listaSenhas")?.split(",") || [],
   );
@@ -70,7 +68,6 @@ function Chamadas() {
 
 
   var border = "border border-solid border-2 rounded-md p-5 border-slate-600 ";
-  var box = `flex flex-col ${border} w-100 h-100`;
   return (
     <div className="w-full h-screen bg-sky-50 flex flex-col justify-center gap-5 p-5">
       <div className="w-full flex flex-row justify-between">
@@ -122,7 +119,7 @@ function Chamadas() {
 
         </section>
 
-       <iframe width="560" height="315" src="https://www.youtube.com/embed/04Xa26YOfcw?si=Ly0kWokqzZxNT38q" title="YouTube video player" frameborder="0" allow="loop;accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+       <iframe width="560" height="315" src="https://www.youtube.com/embed/04Xa26YOfcw?si=Ly0kWokqzZxNT38q" title="YouTube video player" frameBorder="0" allow="loop;accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen></iframe>
       </div>
     </div>
   );

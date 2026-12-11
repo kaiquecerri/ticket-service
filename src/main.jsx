@@ -3,12 +3,12 @@ import { createRoot } from "react-dom/client";
 import "./index.css";
 import App from "./App.jsx";
 import Chamadas from "./Chamadas.jsx";
-import { createBrowserRouter, RouterProvider } from "react-router";
+import { createHashRouter, RouterProvider } from "react-router-dom";
 import NovaSenha from "./NovaSenha.jsx";
 import Administracao from "./Administracao.jsx";
 import SenhaGerada from "./SenhaGerada.jsx";
 
-let router = createBrowserRouter([
+let router = createHashRouter([
   {
     path: "/",
     Component: App,
